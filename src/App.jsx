@@ -344,6 +344,11 @@ export default function App() {
       />
 
       <div className="stage">
+        {!isEmpty && (
+          <div className="cafe-chat-stage">
+            <CafeScene alive={gen !== null} breathing={showBreathing} />
+          </div>
+        )}
         <TopBar
           title={isEmpty ? "Your quiet room" : active.title}
           kevin={kevin}
@@ -375,9 +380,6 @@ export default function App() {
               />
             ) : (
               <div className="thread" role="log" aria-live="polite" aria-label="Conversation">
-                <div className="cafe-chat-stage">
-                  <CafeScene alive={gen !== null} breathing={showBreathing} />
-                </div>
                 {messages.map((m, i) => (
                   <Message
                     key={m.id}

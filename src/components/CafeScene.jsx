@@ -87,14 +87,14 @@ export default function CafeScene({ alive = false, breathing = false, className 
     const ceramicSage = new THREE.MeshStandardMaterial({ color: 0x84a98c, roughness: 0.3 });
     const coffeeMat = new THREE.MeshStandardMaterial({ color: 0x2b170e, roughness: 0.15 });
 
-    // --- Room: Floor & Back Wall ---
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), floorMat);
+    // --- Room: Floor & Back Wall (wide enough for any aspect ratio) ---
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), floorMat);
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     scene.add(floor);
 
-    const backWall = new THREE.Mesh(new THREE.PlaneGeometry(12, 6), wallMat);
-    backWall.position.set(0, 3, -3.2);
+    const backWall = new THREE.Mesh(new THREE.PlaneGeometry(40, 14), wallMat);
+    backWall.position.set(0, 5, -3.2);
     backWall.receiveShadow = true;
     scene.add(backWall);
 

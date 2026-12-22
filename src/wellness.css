@@ -180,8 +180,12 @@
   background: rgba(255, 255, 255, 0.06);
 }
 
+.stage {
+  position: relative;
+}
+
 .cafe-chat-stage {
-  position: fixed;
+  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -189,7 +193,7 @@
   pointer-events: none;
 }
 
-.thread > *:not(.cafe-chat-stage) {
+.stage > *:not(.cafe-chat-stage) {
   position: relative;
   z-index: 1;
 }

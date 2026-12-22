@@ -44,13 +44,18 @@
     <!--JSON_LD-->
 
     <style>
-      /* Critical styles for the pre-rendered content below, shown until the app loads. */
-      html, body { margin: 0; background: #0d1220; }
-      :root[data-theme="light"] body { background: #f0f2f8; }
-      .prerender { max-width: 640px; margin: 0 auto; padding: 12vh 24px 24px; font: 16px/1.6 system-ui, sans-serif; color: #e8ebf7; }
-      :root[data-theme="light"] .prerender { color: #1c2240; }
-      .prerender h1 { font: 500 clamp(28px, 6vw, 40px)/1.15 Georgia, serif; margin: 0 0 14px; }
-      .prerender p, .prerender li { color: #98a2c3; }
+      /* Critical styles for the pre-rendered SEO homepage, replaced when React mounts. */
+      html, body { margin: 0; background: #0d1220; color: #e8ebf7; font: 16px/1.6 system-ui, -apple-system, sans-serif; }
+      :root[data-theme="light"] body { background: #f0f2f8; color: #1c2240; }
+      .prerender { max-width: 880px; margin: 0 auto; padding: 48px 24px 64px; }
+      .prerender-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; background: rgba(255, 214, 165, 0.14); color: #ffd6a5; margin-bottom: 14px; }
+      .prerender h1 { font: 600 clamp(30px, 5vw, 46px)/1.12 Georgia, serif; margin: 0 0 14px; }
+      .prerender-lede { font-size: 18px; color: #b7c0dc; max-width: 640px; margin: 0 0 28px; }
+      .prerender-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 28px 0; }
+      .prerender-card { padding: 18px; border-radius: 16px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); }
+      .prerender-card h2 { font-size: 16px; margin: 0 0 6px; color: #fff6ec; }
+      .prerender-card p { margin: 0; font-size: 14px; color: #98a2c3; }
+      .prerender-note { font-size: 13px; color: #8792b2; margin-top: 24px; }
     </style>
 
     <script>
@@ -67,17 +72,31 @@
     <div id="root">
       <!-- Pre-rendered for search engines, link previews and slow connections. React replaces this on load. -->
       <main class="prerender">
-        <h1>Emotion Estate: a private AI wellbeing companion</h1>
-        <p>
-          Emotion Estate is a free wellbeing app with Kevin, a companion that listens patiently and responds with warmth and
-          without judgment. It offers browser-based AI chat, journaling, grounding exercises and breathing tools. No account is needed to get started.
+        <span class="prerender-badge">Private AI Wellbeing Cafe</span>
+        <h1>Emotion Estate: A quiet place for your mind</h1>
+        <p class="prerender-lede">
+          Pull up a chair across from Kevin, your warm, non-judgmental AI wellbeing companion.
+          Everything runs privately in your browser—no account required to begin.
         </p>
-        <ul>
-          <li>Private by design: the AI model runs locally in your browser.</li>
-          <li>Gentle: choose a listening, practical or short reply style.</li>
-          <li>Calming: use guided breathing and grounding exercises.</li>
-        </ul>
-        <p>Kevin is an AI, not a therapist or an emergency service. If you are in danger, contact your local emergency number or a crisis line.</p>
+        <section class="prerender-grid" aria-label="Key features">
+          <article class="prerender-card">
+            <h2>Private Local AI Chat</h2>
+            <p>Talk freely with Kevin using in-browser WebGPU/CPU AI—your conversations never leave your device.</p>
+          </article>
+          <article class="prerender-card">
+            <h2>Guided Box Breathing</h2>
+            <p>Slow down with a calming visual breathing pacer designed to ease anxiety and overwhelm.</p>
+          </article>
+          <article class="prerender-card">
+            <h2>5–4–3–2–1 Grounding</h2>
+            <p>Gentle sensory grounding exercises and a private personal journal whenever you need to reset.</p>
+          </article>
+          <article class="prerender-card">
+            <h2>Cozy Lofi Ambience</h2>
+            <p>Settle into a warm 3D cafe atmosphere with soft ambient sound and immediate crisis resources.</p>
+          </article>
+        </section>
+        <p class="prerender-note">Kevin is an AI companion, not a therapist or emergency service. If you are in danger, contact your local emergency number or a crisis line.</p>
         <noscript><p>Emotion Estate needs JavaScript to run the wellbeing tools and AI model. Please enable JavaScript and reload.</p></noscript>
       </main>
     </div>
