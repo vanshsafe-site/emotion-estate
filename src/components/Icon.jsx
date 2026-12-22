@@ -2,7 +2,6 @@ const PATHS = {
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,
   notebook: <><path d="M6 3.5h11a2 2 0 0 1 2 2v15H8a3 3 0 0 1-3-3V4.5A1 1 0 0 1 6 3.5Z" /><path d="M8 17.5h11M8 3.5v14" /></>,
   arrow: <path d="M5 12h14M14 7l5 5-5 5" />,
-  ground: <><circle cx="12" cy="12" r="8" /><path d="M12 7v5l3 2" /></>,
   spark: <path d="m12 3 1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3Z" />,
   music: <><path d="M9 18V7l10-2v11" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="16.5" cy="16" r="2.5" /></>,
   play: <path d="m9 7 8 5-8 5Z" fill="currentColor" stroke="none" />,

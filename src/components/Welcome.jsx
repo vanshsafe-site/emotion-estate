@@ -1,6 +1,6 @@
 import { MOODS } from "../config.js";
 import { greeting } from "../lib/format.js";
-import KevinAvatar from "./KevinAvatar.jsx";
+import CafeScene from "./CafeScene.jsx";
 import ModelGate from "./ModelGate.jsx";
 import Icon from "./Icon.jsx";
 
@@ -9,16 +9,18 @@ export default function Welcome({ kevin, onPickMood, onBreathe, onJournal, onGro
     <section className="sanctuary">
       <h1 className="sr-only">Emotion Estate wellbeing sanctuary</h1>
 
-      <div className="sanctuary-hero">
-        <div className="sanctuary-copy">
-          <p className="eyebrow">{greeting()}</p>
-          <h2>Come as you are.</h2>
-          <p className="sanctuary-lede">Nothing to solve right now. Choose what feels kindest for this moment.</p>
+      <div className="cafe-stage">
+        <CafeScene alive={kevin?.phase === "ready"} breathing />
+        <div className="cafe-overlay">
+          <div className="cafe-copy">
+            <p className="eyebrow">{greeting()}</p>
+            <h2>Come as you are.</h2>
+            <p className="sanctuary-lede">Pull up a chair. Nothing to solve right now.</p>
+          </div>
+          <button type="button" className="cafe-presence-pill" onClick={onBreathe} aria-label="Open Kevin's breathing exercise">
+            <i /> Kevin is across the table
+          </button>
         </div>
-        <button type="button" className="avatar-button" onClick={onBreathe} aria-label="Open Kevin's breathing exercise">
-          <KevinAvatar size={116} breathing />
-          <span className="avatar-presence"><i /> Kevin is here</span>
-        </button>
       </div>
 
       <ModelGate kevin={kevin} onStart={onStart} />
