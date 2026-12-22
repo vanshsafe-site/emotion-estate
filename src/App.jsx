@@ -43,6 +43,7 @@ export default function App() {
   const [session, setSession] = useState(null);
   const [vaultKey, setVaultKey] = useState(null);
   const [guestMode, setGuestMode] = useState(false);
+  const [enteredApp, setEnteredApp] = useState(false);
   const [authReady, setAuthReady] = useState(!supabase);
 
   useEffect(() => {
@@ -318,6 +319,48 @@ export default function App() {
   );
 
   const lastIsBot = last?.role === "assistant" && !last.owner && !gen;
+
+  if (!enteredApp) {
+    return (
+      <main className="prerender" style={{ minHeight: "100dvh", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+        <span className="prerender-badge">Private AI Wellbeing Cafe</span>
+        <h1>Emotion Estate: A quiet place for your mind</h1>
+        <p className="prerender-lede">
+          Pull up a chair across from Kevin, your warm, non-judgmental AI wellbeing companion.
+          Everything runs privately in your browser—no account required to begin.
+        </p>
+        <div style={{ margin: "8px 0 28px" }}>
+          <button
+            type="button"
+            className="btn btn-primary"
+            style={{ padding: "12px 24px", fontSize: "1rem", borderRadius: "999px" }}
+            onClick={() => setEnteredApp(true)}
+          >
+            Enter Emotion Estate →
+          </button>
+        </div>
+        <section className="prerender-grid" aria-label="Key features">
+          <article className="prerender-card">
+            <h2>Private Local AI Chat</h2>
+            <p>Talk freely with Kevin using in-browser WebGPU/CPU AI—your conversations never leave your device.</p>
+          </article>
+          <article className="prerender-card">
+            <h2>Guided Box Breathing</h2>
+            <p>Slow down with a calming visual breathing pacer designed to ease anxiety and overwhelm.</p>
+          </article>
+          <article className="prerender-card">
+            <h2>5–4–3–2–1 Grounding</h2>
+            <p>Gentle sensory grounding exercises and a private personal journal whenever you need to reset.</p>
+          </article>
+          <article className="prerender-card">
+            <h2>Cozy Lofi Ambience</h2>
+            <p>Settle into a warm 3D cafe atmosphere with soft ambient sound and immediate crisis resources.</p>
+          </article>
+        </section>
+        <p className="prerender-note">Kevin is an AI companion, not a therapist or emergency service. If you are in danger, contact your local emergency number or a crisis line.</p>
+      </main>
+    );
+  }
 
   if (!guestMode && (!supabase || (authReady && supabase && !session))) {
     return (
