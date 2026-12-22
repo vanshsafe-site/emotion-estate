@@ -31,6 +31,13 @@ function ChatItem({ chat, active, onSelect, onDelete }) {
 }
 
 function Sidebar({ chats, activeId, open, saveChats, onNew, onSelect, onDelete, onClose }) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
   const groups = [];
   for (const chat of [...chats].sort((a, b) => b.updatedAt - a.updatedAt)) {
     const label = relativeDay(chat.updatedAt);

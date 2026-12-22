@@ -181,6 +181,7 @@ export default function App() {
 
   const onScroll = () => {
     const el = scroller.current;
+    if (!el) return;
     const near = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
     stick.current = near;
     setShowJump(!near);
