@@ -47,10 +47,15 @@ export default function App() {
   useEffect(() => {
     if (!supabase) return;
 
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session ?? null);
-      setAuthReady(true);
-    });
+    supabase.auth.getSession()
+      .then(({ data }) => {
+        setSession(data?.session ?? null);
+        setAuthReady(true);
+      })
+      .catch(() => {
+        setSession(null);
+        setAuthReady(true);
+      });
 
     const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession);
