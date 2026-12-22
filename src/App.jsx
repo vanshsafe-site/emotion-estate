@@ -313,7 +313,7 @@ export default function App() {
 
   const lastIsBot = last?.role === "assistant" && !last.owner && !gen;
 
-  if (!supabase || (authReady && supabase && !session && !guestMode)) {
+  if (!guestMode && (!supabase || (authReady && supabase && !session))) {
     return (
       <AuthGate
         onAuthenticated={handleAuthenticated}
