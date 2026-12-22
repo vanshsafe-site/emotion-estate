@@ -69,14 +69,10 @@ export function useKevin() {
   const load = useCallback(async (preferredDevice = "gpu") => {
     if (state.phase === "checking" || state.phase === "loading") return;
 
-    let device = preferredDevice;
-    if (device === "auto") {
-      device = "gpu";
-    }
-    if (device === "gpu") {
-      device = "webgpu";
-    } else {
-      device = "wasm";
+    let device = "wasm";
+    if (preferredDevice === "gpu" || preferredDevice === "auto") {
+      patch({ phase: "checking", text: "Checking your device GPU support…" });
+      device = await chooseDevice();
     }
 
     setState({
@@ -87,10 +83,10 @@ export function useKevin() {
         ? "Using your GPU for faster replies."
         : preferredDevice === "cpu"
           ? "Using your CPU. You can switch back to GPU in settings."
-          : "No supported GPU access found, so Kevin will run on your CPU. Replies may be slower.",
+          : "No supported GPU access found on this device, so Kevin is downloading the CPU model automatically.",
     });
     ensureWorker().postMessage({ type: "load", modelId: MODEL_ID, device });
-  }, [state.phase, ensureWorker]);
+  }, [state.phase, ensureWorker, patch]);
 
   const generate = useCallback(
     ({ system, messages, options }, cbs) => {

@@ -159,3 +159,34 @@
     padding: 16px;
   }
 }
+
+.topbar-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  border: 0;
+  padding: 4px 6px;
+  border-radius: 10px;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.16s ease;
+}
+
+.topbar-home-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.cafe-chat-stage {
+  width: 100%;
+  height: clamp(160px, 24vh, 220px);
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  border: 1px solid rgba(255, 214, 165, 0.16);
+  background: radial-gradient(circle at 50% 35%, #2b1d16 0%, #16110e 100%);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}

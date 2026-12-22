@@ -6,6 +6,7 @@ import { useChats } from "./hooks/useChats.js";
 import { useKevin } from "./hooks/useKevin.js";
 import { useLocalStorage } from "./hooks/useLocalStorage.js";
 import Breathing from "./components/Breathing.jsx";
+import CafeScene from "./components/CafeScene.jsx";
 import Composer from "./components/Composer.jsx";
 import Icon from "./components/Icon.jsx";
 import Message from "./components/Message.jsx";
@@ -348,6 +349,7 @@ export default function App() {
           kevin={kevin}
           hasMessages={!isEmpty}
           onMenu={openSidebar}
+          onHome={newChat}
           onBreathe={() => setShowBreathing(true)}
           onImmediateHelp={() => setShowImmediateHelp(true)}
           onToolkit={() => setShowWellnessToolkit(true)}
@@ -373,6 +375,9 @@ export default function App() {
               />
             ) : (
               <div className="thread" role="log" aria-live="polite" aria-label="Conversation">
+                <div className="cafe-chat-stage">
+                  <CafeScene alive={gen !== null} breathing={showBreathing} />
+                </div>
                 {messages.map((m, i) => (
                   <Message
                     key={m.id}

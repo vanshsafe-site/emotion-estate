@@ -9,7 +9,7 @@ const PHASE_LABEL = {
   error: "Couldn't start",
 };
 
-export default function TopBar({ title, kevin, hasMessages, onMenu, onBreathe, onImmediateHelp, onToolkit, onExport, onSettings, onStart }) {
+export default function TopBar({ title, kevin, hasMessages, onMenu, onHome, onBreathe, onImmediateHelp, onToolkit, onExport, onSettings, onStart }) {
   const { phase, device, tps, load } = kevin;
   const label =
     phase === "ready"
@@ -21,8 +21,16 @@ export default function TopBar({ title, kevin, hasMessages, onMenu, onBreathe, o
       <button type="button" className="icon-btn menu-btn" onClick={onMenu} aria-label="Open conversations">
         <Icon name="menu" />
       </button>
-      <KevinAvatar size={30} alive={phase === "loading" || phase === "checking"} />
-      <div className="topbar-title">{title}</div>
+      <button
+        type="button"
+        className="topbar-home-btn"
+        onClick={onHome}
+        aria-label="Return to cafe sanctuary"
+        title="Return to cafe sanctuary"
+      >
+        <KevinAvatar size={28} alive={phase === "loading" || phase === "checking"} />
+        <span className="topbar-title">{title}</span>
+      </button>
 
       <div className="topbar-actions">
         <button type="button" className="immediate-help-topbar" onClick={onImmediateHelp}>
